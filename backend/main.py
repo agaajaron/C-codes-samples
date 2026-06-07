@@ -6,7 +6,7 @@ from pydantic import BaseModel, field_validator
 from search import tavily_search
 from llm import stream_answer
 
-app = FastAPI(title="Perplexity Clone API", version="1.0.0")
+app = FastAPI(title="LumenIQ API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,

@@ -102,7 +102,7 @@ export default function App() {
       {isActive ? (
         <header className="header">
           <div className="header-logo" onClick={() => setStatus(STATUS.IDLE)} role="button" tabIndex={0}>
-            Per<span>plexity</span>
+            Lumen<span>IQ</span>
           </div>
           <SearchBar
             compact
@@ -114,7 +114,7 @@ export default function App() {
       ) : (
         <div className="hero">
           <div className="hero-logo">
-            Per<span>plexity</span> Clone
+            Lumen<span>IQ</span>
           </div>
           <p className="hero-subtitle">
             AI-powered answers with cited web sources
