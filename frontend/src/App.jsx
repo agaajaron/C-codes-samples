@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react'
 import SearchBar from './components/SearchBar'
+import ModelSelector from './components/ModelSelector'
 import AnswerStream from './components/AnswerStream'
 import Sources from './components/Sources'
 import RelatedQuestions from './components/RelatedQuestions'
@@ -36,6 +37,7 @@ function parseSSEChunk(buffer) {
 export default function App() {
   const [status, setStatus] = useState(STATUS.IDLE)
   const [currentQuery, setCurrentQuery] = useState('')
+  const [model, setModel] = useState('')
   const [sources, setSources] = useState([])
   const [answer, setAnswer] = useState('')
   const [related, setRelated] = useState([])
@@ -53,7 +55,7 @@ export default function App() {
       const response = await fetch('/api/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, search_depth: searchDepth }),
+        body: JSON.stringify({ query, search_depth: searchDepth, model }),
       })
 
       if (!response.ok) {
@@ -90,7 +92,7 @@ export default function App() {
       setError(err.message || 'Something went wrong. Please try again.')
       setStatus(STATUS.DONE)
     }
-  }, [])
+  }, [model])
 
   const isIdle = status === STATUS.IDLE
   const isLoading = status === STATUS.LOADING
@@ -110,6 +112,7 @@ export default function App() {
             loading={isLoading || isStreaming}
             onSearch={handleSearch}
           />
+          <ModelSelector disabled={isLoading || isStreaming} onChange={setModel} value={model} />
         </header>
       ) : (
         <div className="hero">
@@ -117,9 +120,12 @@ export default function App() {
             Lumen<span>IQ</span>
           </div>
           <p className="hero-subtitle">
-            AI-powered answers with cited web sources
+            AI-powered answers with cited web sources — choose a general or specialized model below
           </p>
-          <SearchBar loading={false} onSearch={handleSearch} />
+          <div className="search-controls">
+            <SearchBar loading={false} onSearch={handleSearch} />
+            <ModelSelector disabled={false} onChange={setModel} value={model} />
+          </div>
         </div>
       )}
 

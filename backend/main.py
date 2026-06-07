@@ -5,6 +5,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, field_validator
 from search import tavily_search
 from llm import stream_answer
+from model_registry import DEFAULT_MODEL, list_models
 
 app = FastAPI(title="LumenIQ API", version="1.0.0")
 
@@ -20,6 +21,7 @@ app.add_middleware(
 class SearchRequest(BaseModel):
     query: str
     search_depth: str = "basic"
+    model: str = DEFAULT_MODEL
 
     @field_validator("query")
     @classmethod
@@ -42,6 +44,11 @@ async def health():
     return {"status": "ok"}
 
 
+@app.get("/api/models")
+async def models():
+    return {"models": list_models(), "default": DEFAULT_MODEL}
+
+
 @app.post("/api/search")
 async def search(request: SearchRequest):
     async def generate():
@@ -54,7 +61,7 @@ async def search(request: SearchRequest):
         yield f"event: sources\ndata: {json.dumps(results)}\n\n"
 
         try:
-            async for event_type, data in stream_answer(request.query, results):
+            async for event_type, data in stream_answer(request.query, results, model_id=request.model):
                 yield f"event: {event_type}\ndata: {json.dumps(data)}\n\n"
         except Exception as e:
             yield f"event: error\ndata: {json.dumps({'message': str(e)})}\n\n"

@@ -126,6 +126,36 @@ a:hover { text-decoration: underline; }
 .search-btn:hover { opacity: 0.85; }
 .search-btn:disabled { opacity: 0.5; cursor: default; }
 
+/* ── Search controls (hero) ── */
+.search-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+/* ── Model selector ── */
+.model-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 13px;
+  max-width: 260px;
+  outline: none;
+  padding: 9px 12px;
+  transition: border-color 0.15s;
+}
+.model-select:hover:not(:disabled) { border-color: var(--accent); }
+.model-select:disabled { opacity: 0.5; cursor: default; }
+.model-select option, .model-select optgroup {
+  background: var(--surface);
+  color: var(--text);
+}
+
 /* ── Depth toggle ── */
 .depth-toggle {
   display: flex;
